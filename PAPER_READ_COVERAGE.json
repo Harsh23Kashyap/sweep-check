@@ -1,0 +1,50 @@
+{
+  "paper": "2308.14127v5",
+  "pages": 31,
+  "layout_lines": 1881,
+  "ranges_read": [
+    [
+      1,
+      320
+    ],
+    [
+      321,
+      640
+    ],
+    [
+      641,
+      960
+    ],
+    [
+      961,
+      1280
+    ],
+    [
+      1281,
+      1600
+    ],
+    [
+      1601,
+      1881
+    ]
+  ],
+  "includes_references": true,
+  "visual_pages": [
+    21
+  ],
+  "full_visual_review": false,
+  "proof_verification": false,
+  "text_sha256": "46591a60e3b691ace78e96a64c4aeb85fc264f2fa27d3425eaa99a176fca6f22",
+  "author_artifact": {
+    "head": "e911db225bbf15a4d90e4f70dab8e1c95a0abad5",
+    "license": "MIT",
+    "scoped_reads": [
+      "README.md",
+      "LICENSE",
+      "IGR1D/semidiscretizations.jl:120-360",
+      "IGR2D/IGR.jl:285-365"
+    ],
+    "full_tree_read": false,
+    "native_execution": "not run; Julia not on PATH"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "snapshots": 192,
+  "arm_records": 960,
+  "primary_mean_normalized_error_delta": -0.009391793316759654,
+  "better": 192,
+  "ties": 0,
+  "worse": 0,
+  "sampling_ci": null,
+  "by_arm": {
+    "two-zero": {
+      "tolerance_met": 0,
+      "censored": 0,
+      "max_error": 502.5512122465625,
+      "max_sweeps": 2,
+      "mean_coordinate_updates": 192.0
+    },
+    "two-warm": {
+      "tolerance_met": 0,
+      "censored": 0,
+      "max_error": 9.08533445385001,
+      "max_sweeps": 2,
+      "mean_coordinate_updates": 192.0
+    },
+    "adaptive-zero": {
+      "tolerance_met": 192,
+      "censored": 0,
+      "max_error": 8.710201164878473e-07,
+      "max_sweeps": 2235,
+      "mean_coordinate_updates": 50468.666666666664
+    },
+    "adaptive-warm": {
+      "tolerance_met": 192,
+      "censored": 0,
+      "max_error": 9.530155578160379e-07,
+      "max_sweeps": 1607,
+      "mean_coordinate_updates": 28482.333333333332
+    },
+    "direct": {
+      "tolerance_met": 192,
+      "censored": 0,
+      "max_error": 0.0,
+      "max_sweeps": 0,
+      "mean_coordinate_updates": null
+    }
+  }
+}

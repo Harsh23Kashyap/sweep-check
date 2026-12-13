@@ -1,0 +1,9 @@
+{
+  "current_dense_references": 192,
+  "previous_dense_references": 192,
+  "arm_checks": 960,
+  "recurrence_endpoints": 768,
+  "history_checks": 4811,
+  "constant_velocity_controls": 192,
+  "fourier_controls": 32
+}

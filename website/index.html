@@ -36,34 +36,11 @@
           </p>
         </div>
         <figure>
-          <svg
-            viewBox="0 0 500 330"
-            role="img"
-            aria-label="A periodic five-node stencil. Neighboring cells exchange pressure information; the residual checks what the solve leaves unresolved."
-          >
-            <path
-              d="M110 80H390V250H110Z"
-              fill="none"
-              stroke="#75919a"
-              stroke-width="2"
-            />
-            <path
-              d="M110 165H390M250 80V250"
-              fill="none"
-              stroke="#75919a"
-              stroke-width="2"
-            />
-            <g fill="#0e575b" stroke="#eef3f2" stroke-width="7">
-              <circle cx="110" cy="165" r="17" />
-              <circle cx="390" cy="165" r="17" />
-              <circle cx="250" cy="80" r="17" />
-              <circle cx="250" cy="250" r="17" />
-              <circle cx="250" cy="165" r="27" />
-            </g>
+          <svg viewBox="0 0 500 330" role="img" aria-label="A five-cell periodic one-dimensional stencil. Each pressure cell couples to its two neighbors, including the wraparound edge.">
+            <path d="M70 165H430M70 165V80H430V165" fill="none" stroke="#75919a" stroke-width="2"/>
+            <g fill="#0e575b" stroke="#eef3f2" stroke-width="7"><circle cx="70" cy="165" r="17"/><circle cx="160" cy="165" r="17"/><circle cx="250" cy="165" r="27"/><circle cx="340" cy="165" r="17"/><circle cx="430" cy="165" r="17"/></g>
             <text x="235" y="172" fill="white" font-size="18">Σᵢ</text>
-            <text x="75" y="310" fill="#20343d" font-size="17">
-              Local updates. A global accuracy check.
-            </text>
+            <text x="75" y="280" fill="#20343d" font-size="17">Local updates. A global accuracy check.</text>
           </svg>
           <figcaption>
             A small part of the pressure solve, not a flow trajectory.

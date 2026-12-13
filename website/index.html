@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Inspect the accuracy and cost of an entropic-pressure solve. A bounded study related to Cao and Schaefer's information geometric regularization."
+    />
+    <title>Sweep Check · How much solve is enough?</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#finding">Skip to finding</a>
+    <header>
+      <a href="#">Sweep Check<span class="mark" aria-hidden="true">↗</span></a
+      ><span>Harsh Kashyap / Numerical studies</span
+      ><a href="https://github.com/Harsh23Kashyap/sweep-check">Source</a>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Information geometric regularization</p>
+          <h1>Two sweeps.<br />Enough accuracy?</h1>
+          <p class="lead">
+            A fast inner solve still needs a stopping check. Inspect pressure
+            error, the residual bound and the extra work needed to meet a
+            tolerance.
+          </p>
+          <button id="open" class="primary">
+            Open the pressure desk <span aria-hidden="true">↗</span>
+          </button>
+          <p class="scope">
+            192 authored periodic snapshots. An inner-solve diagnostic—not an
+            evolved fluid simulation.
+          </p>
+        </div>
+        <figure>
+          <svg
+            viewBox="0 0 500 330"
+            role="img"
+            aria-label="A periodic five-node stencil. Neighboring cells exchange pressure information; the residual checks what the solve leaves unresolved."
+          >
+            <path
+              d="M110 80H390V250H110Z"
+              fill="none"
+              stroke="#75919a"
+              stroke-width="2"
+            />
+            <path
+              d="M110 165H390M250 80V250"
+              fill="none"
+              stroke="#75919a"
+              stroke-width="2"
+            />
+            <g fill="#0e575b" stroke="#eef3f2" stroke-width="7">
+              <circle cx="110" cy="165" r="17" />
+              <circle cx="390" cy="165" r="17" />
+              <circle cx="250" cy="80" r="17" />
+              <circle cx="250" cy="250" r="17" />
+              <circle cx="250" cy="165" r="27" />
+            </g>
+            <text x="235" y="172" fill="white" font-size="18">Σᵢ</text>
+            <text x="75" y="310" fill="#20343d" font-size="17">
+              Local updates. A global accuracy check.
+            </text>
+          </svg>
+          <figcaption>
+            A small part of the pressure solve, not a flow trajectory.
+          </figcaption>
+        </figure>
+      </section>
+      <section id="finding" class="finding">
+        <p class="eyebrow">The result / and its price</p>
+        <h2>Lower error took more work.</h2>
+        <p>
+          Residual-stopped warm iteration improved pressure accuracy in all 192
+          snapshots, but needed a median <strong>99 sweeps</strong>, compared
+          with two for the fixed control. The direct 1D solve remains the
+          stronger inexpensive baseline.
+        </p>
+        <p class="scope">
+          All adaptive solves met the registered 10⁻⁶ bound. No speedup,
+          fluid-stability or shock-capturing improvement is claimed.
+        </p>
+      </section>
+      <section id="desk" hidden aria-labelledby="desk-title">
+        <div class="desk-head">
+          <h2 id="desk-title" tabindex="-1">The pressure desk</h2>
+          <button id="close">Close desk</button>
+        </div>
+        <p id="status" role="status"></p>
+        <button id="retry" hidden>Retry loading</button>
+        <div id="loaded" hidden>
+          <div class="filters">
+            <label>Saved snapshot<select id="case"></select></label
+            ><label
+              >Solve method<select id="arm">
+                <option value="two-warm">Two warm sweeps</option>
+                <option value="adaptive-warm" selected>
+                  Residual-stopped warm
+                </option>
+                <option value="two-zero">Two zero-start sweeps</option>
+                <option value="adaptive-zero">Residual-stopped zero</option>
+                <option value="direct">Direct reference</option>
+              </select></label
+            >
+          </div>
+          <p id="case-description"></p>
+          <div class="metrics" id="metrics"></div>
+          <p id="cost"></p>
+          <figure class="plot">
+            <div class="plot-title">
+              <h3>Pressure along the periodic domain</h3>
+              <p>
+                <span class="key reference"></span> Direct
+                <span class="key approximation"></span> Selected solve
+              </p>
+            </div>
+            <svg
+              id="pressure-chart"
+              viewBox="0 0 900 310"
+              role="img"
+              aria-label="Selected pressure and direct-reference curves"
+            ></svg>
+            <figcaption id="pressure-caption"></figcaption>
+          </figure>
+          <div class="columns">
+            <section>
+              <h3>Residual history</h3>
+              <p class="scope">
+                Saved checkpoints, not every iteration. Vertical position uses a
+                logarithmic scale.
+              </p>
+              <svg
+                id="residual-chart"
+                viewBox="0 0 500 290"
+                role="img"
+                aria-label="Saved pressure-error bound at iteration checkpoints"
+              ></svg
+              ><label
+                >Inspect checkpoint<input
+                  id="checkpoint"
+                  type="range"
+                  min="0"
+                  max="1"
+                  value="0"
+                  step="1"
+              /></label>
+              <div class="actions">
+                <button id="previous">Previous</button
+                ><button id="next">Next</button
+                ><button id="play">Play checkpoints</button>
+              </div>
+              <p id="checkpoint-detail" role="status"></p>
+            </section>
+            <section class="review">
+              <h3>What the bound covers</h3>
+              <p>
+                The residual gives a maximum pressure-error bound for this
+                discrete positive-density system in exact arithmetic. Here it is
+                evaluated in floating point.
+              </p>
+              <p>
+                It does not bound error from the spatial mesh, certify the full
+                fluid equations or establish stability.
+              </p>
+              <p id="decision"></p>
+              <details>
+                <summary>Density and velocity</summary>
+                <svg
+                  id="fields-chart"
+                  viewBox="0 0 500 280"
+                  role="img"
+                  aria-label="Density and velocity fields on separately normalized scales"
+                ></svg>
+                <p id="field-caption"></p>
+              </details>
+            </section>
+          </div>
+          <details>
+            <summary>Selected snapshot values</summary>
+            <p class="scope">
+              Choose a cell for an exact saved numeric readout.
+            </p>
+            <label
+              >Cell index<input
+                id="cell"
+                type="range"
+                min="0"
+                max="63"
+                value="0"
+                step="1"
+            /></label>
+            <p id="cell-detail" role="status"></p>
+          </details>
+          <label class="note-label"
+            >Private review note<textarea
+              id="note"
+              rows="3"
+              maxlength="4000"
+            ></textarea>
+          </label>
+          <div class="actions">
+            <button id="save">Save note on this device</button
+            ><button id="clear">Clear note</button
+            ><button id="export" class="primary">Export pressure review</button>
+          </div>
+          <p id="feedback" role="status"></p>
+        </div>
+      </section>
+      <details class="method">
+        <summary>What was tested—and what was not</summary>
+        <div>
+          <h2>A check on the inner solve</h2>
+          <p>
+            This study is related to Cao and Schäfer’s
+            <a href="https://arxiv.org/abs/2308.14127v5"
+              >Information geometric regularization of the barotropic Euler
+              equation</a
+            >. Its entropic-pressure equation motivates the periodic stencil
+            tested here.
+          </p>
+          <p>
+            Two meshes, four regularization strengths, four density contrasts,
+            three velocity shapes and two phases give 192 authored snapshots.
+            Five methods give 960 saved records. Warm starts come from a
+            prescribed shifted field, not a previous Euler time step.
+          </p>
+          <p>
+            The paper uses direct elimination for its 1D examples. Its 2D
+            examples generally use one warm-started sweep on different evolved
+            states. Our two-sweep 1D control does not reproduce or refute those
+            experiments.
+          </p>
+          <p>
+            The independent checker reconstructs all current and previous dense
+            systems, checks stationary-iteration endpoints and saved histories,
+            and tests constant-velocity and Fourier controls. A fresh run
+            reproduced all first artifacts byte for byte.
+          </p>
+          <p>
+            No population confidence interval applies to this finite authored
+            census. No complete Euler solver, native Julia reproduction,
+            multidimensional rotational-flow test or new theorem is claimed.
+          </p>
+          <p>
+            <a
+              href="https://github.com/Harsh23Kashyap/sweep-check/blob/main/PROTOCOL.md"
+              >Protocol</a
+            >
+            ·
+            <a
+              href="https://github.com/Harsh23Kashyap/sweep-check/blob/main/FINDINGS.md"
+              >Findings</a
+            >
+            ·
+            <a
+              href="https://github.com/f-t-s/information_geometric_regularization_of_barotropic_euler"
+              >Author artifact</a
+            >
+          </p>
+        </div>
+      </details>
+    </main>
+    <footer>
+      Sweep Check / Harsh Kashyap
+      <span>Notes stay in your browser unless exported.</span>
+    </footer>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

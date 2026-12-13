@@ -1,0 +1,17 @@
+{
+  "records.json": {
+    "first_sha256": "00bb70af4470052848c1a84372058d231acea6f26cfd2f059a861b2a6d19ba68",
+    "fresh_sha256": "00bb70af4470052848c1a84372058d231acea6f26cfd2f059a861b2a6d19ba68",
+    "byte_equal": true
+  },
+  "summary.json": {
+    "first_sha256": "ccb7e7a611fffeae031b133308a025135041d540253db91b79d8be932ea8ebec",
+    "fresh_sha256": "ccb7e7a611fffeae031b133308a025135041d540253db91b79d8be932ea8ebec",
+    "byte_equal": true
+  },
+  "independent-check.json": {
+    "first_sha256": "e09528ceb8efc4db176c8f5ea0f082e26cda6ab6eb011d7389c3287d3147ec19",
+    "fresh_sha256": "e09528ceb8efc4db176c8f5ea0f082e26cda6ab6eb011d7389c3287d3147ec19",
+    "byte_equal": true
+  }
+}

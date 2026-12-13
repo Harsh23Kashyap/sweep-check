@@ -1,0 +1,13 @@
+# Findings — inner pressure solve accuracy
+
+The registered192 authored periodic snapshots produced960 arm records. Residual-stopped warm GS reduced normalized maximum pressure error in192/192 comparisons against exactly two warm sweeps. The mean paired change was −0.009391793316759654; no ties or losses at the registered1e−12 comparison tolerance. This is a complete authored census, not a population estimate; no sampling confidence interval applies.
+
+The adaptive warm arm met the absolute pressure-bound threshold1e−6 in all192 cases, with a maximum1607 sweeps. The adaptive zero arm also met it in all192, up to2235 sweeps. Neither reached the4096 cap. Their maximum observed pressure errors were9.5302e−7 and8.7102e−7 respectively. Two warm sweeps did not meet that bound in any case and had maximum pressure error9.08533; two zero-start sweeps had maximum error502.551. These values belong to the authored nondimensional fields, not physical units or a measured fluid trajectory.
+
+Accuracy cost work. Mean coordinate updates were28482.33 for adaptive warm and50468.67 for adaptive zero, versus192 for either fixed two-sweep arm. Residual evaluations cost additional work. A direct cyclic tridiagonal solve passed all192 tolerances and remains the stronger inexpensive baseline for this1D system. There is no speedup claim and no recommendation to replace that direct1D solve with GS.
+
+The useful extension is an inspectable stopping diagnostic. Positive row sums and nonpositive off-diagonal entries give a maximum-principle residual bound in exact arithmetic. The reported bound is computed in floating point and independently checked against the dense reference; it is not an interval certificate, a discretization-error bound, or a fluid-stability guarantee.
+
+The independent checker reconstructs192 current and192 previous dense systems using NumPy, verifies960 arms,768 stationary-iteration endpoints,4811 history checkpoints,192 constant-velocity controls and32 Fourier-mode controls. It imports no runner. A fresh run and checker reproduced all three first artifacts byte for byte; see FRESH_PROOF.json.
+
+The original paper's1D examples use direct elimination. Its2D examples generally use one warm-started sweep, on different evolved fields. Our fixed two-sweep1D control does not reproduce or refute those examples. The matched warm start is a prescribed shift of analytic fields, not a previous Euler time step. We have not evolved an Euler solution, run the Julia author code, evaluated rotational flows, or established a new shock-capturing result. Those are separate follow-up questions.

@@ -228,7 +228,7 @@ svg {
   height: auto;
 }
 #pressure-chart {
-  max-height: 380px;
+  max-height: none;
 }
 .columns {
   display: grid;
@@ -339,5 +339,58 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   * {
     scroll-behavior: auto !important;
+  }
+}
+
+.hero > *,
+.plot-title > * {
+  min-width: 0;
+}
+.chart-scroll,
+.table-scroll {
+  max-width: 100%;
+  overflow: auto;
+  border: 1px solid var(--line);
+}
+.pan-hint {
+  font-size: 13px;
+  color: var(--muted);
+}
+.chart-scroll svg {
+  max-width: none;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+  white-space: nowrap;
+}
+th,
+td {
+  padding: 10px 12px;
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+caption {
+  padding: 10px;
+  text-align: left;
+  font-size: 13px;
+}
+@media (max-width: 1000px) {
+  .hero,
+  .columns {
+    grid-template-columns: 1fr;
+  }
+  .hero figure {
+    max-width: 500px;
+  }
+}
+@media (max-width: 380px) {
+  h1 {
+    font-size: 2.7rem;
+  }
+  .metrics {
+    grid-template-columns: 1fr;
   }
 }
